@@ -1,0 +1,88 @@
+[
+  {
+    "id": "hydro_pumped_storage_consumption",
+    "name": "Hydro pumped storage consumption"
+  },
+  {
+    "id": "cross_border_electricity_trading",
+    "name": "Cross border electricity trading"
+  },
+  {
+    "id": "hydro_run_of_river",
+    "name": "Hydro Run-of-River"
+  },
+  {
+    "id": "biomass",
+    "name": "Biomass"
+  },
+  {
+    "id": "fossil_brown_coal_lignite",
+    "name": "Fossil brown coal / lignite"
+  },
+  {
+    "id": "fossil_hard_coal",
+    "name": "Fossil hard coal"
+  },
+  {
+    "id": "fossil_oil",
+    "name": "Fossil oil"
+  },
+  {
+    "id": "fossil_coal_derived_gas",
+    "name": "Fossil coal-derived gas"
+  },
+  {
+    "id": "fossil_gas",
+    "name": "Fossil gas"
+  },
+  {
+    "id": "geothermal",
+    "name": "Geothermal"
+  },
+  {
+    "id": "hydro_water_reservoir",
+    "name": "Hydro water reservoir"
+  },
+  {
+    "id": "hydro_pumped_storage",
+    "name": "Hydro pumped storage"
+  },
+  {
+    "id": "others",
+    "name": "Others"
+  },
+  {
+    "id": "waste",
+    "name": "Waste"
+  },
+  {
+    "id": "wind_offshore",
+    "name": "Wind offshore"
+  },
+  {
+    "id": "wind_onshore",
+    "name": "Wind onshore"
+  },
+  {
+    "id": "solar",
+    "name": "Solar"
+  },
+  {
+    "id": "load",
+    "name": "Load"
+  },
+  {
+    "id": "residual_load",
+    "name": "Residual load"
+  },
+  {
+    "id": "renewable_share_of_load",
+    "name": "Renewable share of load",
+    "unit": "%"
+  },
+  {
+    "id": "renewable_share_of_generation",
+    "name": "Renewable share of generation",
+    "unit": "%"
+  }
+]
