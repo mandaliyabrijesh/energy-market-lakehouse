@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: bronze
+    tables:
+      - name: public_power
+        meta:
+          external_location: "read_json('s3://bronze/energy_charts/public_power/**/*.json', filename=true, union_by_name=true)"
+      - name: day_ahead_price
+        meta:
+          external_location: "read_json('s3://bronze/energy_charts/day_ahead_price/**/*.json', filename=true, union_by_name=true)"
+      - name: hourly_weather
+        meta:
+          external_location: "read_json('s3://bronze/open_meteo/hourly_weather/**/*.json', filename=true, union_by_name=true)"

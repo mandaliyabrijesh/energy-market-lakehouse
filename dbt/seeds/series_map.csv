@@ -1,0 +1,22 @@
+series_id,series_name,category
+load,Load,load
+solar,Solar,renewable
+wind_onshore,Wind onshore,renewable
+wind_offshore,Wind offshore,renewable
+biomass,Biomass,renewable
+hydro_run_of_river,Hydro Run-of-River,renewable
+hydro_water_reservoir,Hydro water reservoir,renewable
+geothermal,Geothermal,renewable
+fossil_brown_coal_lignite,Fossil brown coal / lignite,fossil
+fossil_hard_coal,Fossil hard coal,fossil
+fossil_gas,Fossil gas,fossil
+fossil_oil,Fossil oil,fossil
+fossil_coal_derived_gas,Fossil coal-derived gas,fossil
+hydro_pumped_storage,Hydro pumped storage,other
+waste,Waste,other
+others,Others,other
+hydro_pumped_storage_consumption,Hydro pumped storage consumption,exclude
+cross_border_electricity_trading,Cross border electricity trading,exclude
+residual_load,Residual load,exclude
+renewable_share_of_load,Renewable share of load,exclude
+renewable_share_of_generation,Renewable share of generation,exclude

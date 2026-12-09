@@ -1,0 +1,16 @@
+energy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH') }}"
+      threads: 4
+      extensions: [httpfs, json]
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('S3_ACCESS_KEY') }}"
+          secret: "{{ env_var('S3_SECRET_KEY') }}"
+          endpoint: "{{ env_var('S3_ENDPOINT_HOST') }}"
+          url_style: path
+          use_ssl: false
+          region: us-east-1
