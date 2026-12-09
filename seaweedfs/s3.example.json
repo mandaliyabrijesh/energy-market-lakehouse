@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "lakehouse",
+      "credentials": [{ "accessKey": "lakehouse", "secretKey": "change-me-local-only" }],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}

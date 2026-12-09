@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+
+# project
+.env
+logs/
+data/
+*.duckdb
+seaweedfs/s3.json
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.DS_Store
+.vscode/
