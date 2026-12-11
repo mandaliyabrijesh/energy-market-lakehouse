@@ -29,7 +29,10 @@ def energy_daily():
         start = end - timedelta(days=6)   # archive lags a few days, so reload a week
         return ingest_weather(start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d"))
 
-    dbt_build = BashOperator(task_id="dbt_build", bash_command=f"{DBT} build {DBT_ARGS}")
+    dbt_build = BashOperator(
+    task_id="dbt_build",
+    bash_command=f"{DBT} deps {DBT_ARGS} && {DBT} build {DBT_ARGS}",
+)
 
     [extract_energy(), extract_weather()] >> dbt_build
 
