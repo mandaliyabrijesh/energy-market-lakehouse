@@ -1,3 +1,5 @@
+{{ config(materialized='incremental', unique_key=['city', 'ts_utc'], incremental_strategy='delete+insert') }}
+
 with raw as (
     select
         city,
@@ -9,6 +11,8 @@ with raw as (
         unnest(hourly.cloud_cover) as cloud_cover_pct
     from {{ source('bronze', 'hourly_weather') }}
 )
-select * exclude (loaded_at)
-from raw
+select * from raw
+{% if is_incremental() %}
+where loaded_at > (select max(loaded_at) from {{ this }})
+{% endif %}
 qualify row_number() over (partition by city, ts_utc order by loaded_at desc) = 1
