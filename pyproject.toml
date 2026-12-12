@@ -1,0 +1,33 @@
+[project]
+name = "energy-lakehouse"
+version = "0.1.0"
+description = "Daily Airflow + dbt lakehouse for German power, price and weather data"
+readme = "README.md"
+authors = [
+    { name = "mandaliyabrijesh", email = "brij.mandaliya1998@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.44.23",
+    "requests>=2.34.2",
+    "tenacity>=9.2.1",
+]
+
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "duckdb>=2.0.1",
+    "pytest>=9.2.0",
+    "requests-mock>=1.12.1",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

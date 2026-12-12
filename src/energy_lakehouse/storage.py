@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import boto3
 from botocore.exceptions import ClientError
@@ -26,7 +26,7 @@ def ensure_bucket(client, bucket: str = BUCKET) -> None:
 
 
 def bronze_key(source: str, dataset: str, start: str, end: str, tag: str = "") -> str:
-    loaded = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    loaded = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     suffix = f"_{tag}" if tag else ""
     return f"{source}/{dataset}/start_date={start}/{start}_{end}{suffix}_{loaded}.json"
 
@@ -35,5 +35,7 @@ def write_json(source: str, dataset: str, start: str, end: str, payload: dict, t
     client = s3_client()
     ensure_bucket(client)
     key = bronze_key(source, dataset, start, end, tag)
-    client.put_object(Bucket=BUCKET, Key=key, Body=json.dumps(payload).encode(), ContentType="application/json")
+    client.put_object(
+        Bucket=BUCKET, Key=key, Body=json.dumps(payload).encode(), ContentType="application/json"
+    )
     return key
